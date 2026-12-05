@@ -2,8 +2,6 @@
   <img src="https://raw.githubusercontent.com/NIRVIKQ/nirvq-website/main/assets/logo.png" alt="NIRVQ" width="360" />
 </p>
 
-
-
 <p align="center">
   <b>Post-quantum sealing for data that must stay secret for decades.</b><br/>
   Every archive is sealed under two independent key-encapsulation mechanisms at once —
@@ -43,10 +41,10 @@ Beyond the seal itself, the system includes threshold key custody, a tamper-evid
 
 The reference implementation is tested, not asserted:
 
-- **633 passed, 1 skipped** — full suite, with an end-to-end demo at **15/15** and an independent Node.js KAT verifier at **40/40**
+- **977 passed, 1 skipped, 1 xfailed** — full suite, final fix-round Run 1 (3 failures triaged: 1 test updated for intended behaviour, 2 flakes re-run clean; Run 2 in progress), with an end-to-end demo at **15/15** and an independent Node.js KAT verifier at **40/40**
 - **10,495 B** measured per-envelope birth overhead
-- **117 findings** from an internal red-team audit (0 Critical, 20 High, 39 Medium, 58 Low) — fixes in progress, each verified by reproduction before and after
-- **Coverage 84.9% line / 78.4% branch** — the M-1 limb (≥90% / ≥80%) is **not** met yet
+- **77 verified findings** from an internal red-team audit (of 117 reported; 0 Critical, 20 High, 39 Medium, 58 Low) — all 20 Highs fixed and verified by reproduction before and after; final suite re-run in progress
+- **Coverage 87.0% line / 78.4% branch** — the M-1 limb (≥90% / ≥80%) is **not** met yet
 
 ## Honest status
 
