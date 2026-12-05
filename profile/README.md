@@ -2,7 +2,7 @@
   <img src="https://raw.githubusercontent.com/NIRVIKQ/nirvq-website/main/assets/logo.png" alt="NIRVQ" width="360" />
 </p>
 
-<h1 align="center">NIRVQ</h1>
+
 
 <p align="center">
   <b>Post-quantum sealing for data that must stay secret for decades.</b><br/>
