@@ -41,10 +41,10 @@ Beyond the seal itself, the system includes threshold key custody, a tamper-evid
 
 The reference implementation is tested, not asserted:
 
-- **9 failed, 2,265 passed, 1 skipped, 26 xfailed** — full suite, final fix-round Run 9 (2,793.82 s; **NOT green**). All 9 failures are attributed: 6 by-design CI tests (B2/B8/B9 — the CI draft deliberately omits them), 2 SBOM stale pins (the closure legitimately grew 9 → 11 for the ruled B-1 Argon2id keyfile), and 1 known ABS-09 canary-ship flake. 0 product regressions vs Run 8 (30 failed / 2,092 passed), with an end-to-end demo at **15/15** and an independent Node.js KAT verifier at **40/40**
+- **6 failed, 2,509 passed, 1 skipped, 26 xfailed** — full suite, final fix-round Run 10 (1,916.75 s; **NOT green**). ONLY the 6 by-design CI tests fail (B2/B8/B9 — the CI draft deliberately omits them); both SBOM stale-pin tests now pass, and the known ABS-09 canary-ship flake did not fire. 0 product regressions vs Run 9 (9 failed / 2,265 passed), with an end-to-end demo at **15/15** and an independent Node.js KAT verifier at **40/40**
 - **10,495 B** measured per-envelope birth overhead
-- **77 verified findings** from an internal red-team audit (of 117 reported; 0 Critical, 20 High, 39 Medium, 58 Low) — all 20 Highs fixed and verified by reproduction before and after; no red-team High re-appears in Run 9
-- **Coverage 90.77% line (13,015/14,339) / 85.99% branch (4,571/5,316)** — the M-1 limb (≥90% / ≥80%) **PASSES**, the third measured pass in a row (margin over the 90% line floor is now 0.77 points)
+- **77 verified findings** from an internal red-team audit (of 117 reported; 0 Critical, 20 High, 39 Medium, 58 Low) — all 20 Highs fixed and verified by reproduction before and after; no red-team High re-appears in Run 10
+- **Coverage 94.34% line (13,546/14,359) / 90.14% branch (4,799/5,324)** — the M-1 limb (≥90% / ≥80%) **PASSES**, the fourth measured pass in a row (margin over the 90% line floor is now 4.34 points)
 
 ## Honest status
 
