@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <a href="https://nirvqhq.github.io/nirvq-website/"><b>Official website</b></a> ·
+  <a href="https://nirvq.xyz/"><b>Official website</b></a> ·
   <a href="https://github.com/nirvqHQ/nirvq-website">Website repository</a> ·
   <a href="https://x.com/nirvqHQ">X — @nirvqHQ</a>
 </p>
