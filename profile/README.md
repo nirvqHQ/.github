@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/NIRVIKQ/nirvq-website/main/assets/logo.png" alt="NIRVQ" width="360" />
+  <img src="https://raw.githubusercontent.com/nirvqHQ/nirvq-website/main/assets/logo.png" alt="NIRVQ" width="360" />
 </p>
 
 <p align="center">
@@ -9,9 +9,9 @@
 </p>
 
 <p align="center">
-  <a href="https://nirvikq.github.io/nirvq-website/"><b>Official website</b></a> ·
-  <a href="https://github.com/NIRVIKQ/nirvq-website">Website repository</a> ·
-  <a href="https://x.com/kaveyjoe">X — @kaveyjoe</a>
+  <a href="https://nirvqhq.github.io/nirvq-website/"><b>Official website</b></a> ·
+  <a href="https://github.com/nirvqHQ/nirvq-website">Website repository</a> ·
+  <a href="https://x.com/nirvqHQ">X — @nirvqHQ</a>
 </p>
 
 <p align="center">
@@ -34,7 +34,7 @@ Beyond the seal itself, the system includes threshold key custody, a tamper-evid
 
 | Repository | Visibility | What it is |
 | --- | --- | --- |
-| [nirvq-website](https://github.com/NIRVIKQ/nirvq-website) | Public | The official website — 21 pages, live at [nirvikq.github.io/nirvq-website](https://nirvikq.github.io/nirvq-website/) |
+| [nirvq-website](https://github.com/nirvqHQ/nirvq-website) | Public | The official website — 21 pages, live at [nirvqhq.github.io/nirvq-website](https://nirvqhq.github.io/nirvq-website/) |
 | `nirvq-system` | Private | The Phase 1 reference implementation — combiner, NVQ4 envelope, key service, Passport, beacon, immune system, governance, ABSOLUTE, and the full proposal |
 
 ## Measured state
