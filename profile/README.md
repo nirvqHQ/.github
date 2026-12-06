@@ -26,7 +26,7 @@
 
 ## What NIRVQ is
 
-Most encryption bets everything on one algorithm. NIRVQ bets on **five slots**, combined so that the seal survives as long as **any one** of its families survives. A sealed object is an **NVQ4 envelope** with three profiles — CORE, VAULT, and VAULT-FEDERAL — carrying a five-slot combiner output, header-only re-wrap, successor verification, and epoch burn. When a family is credibly broken, operator-held ciphertexts **migrate without owner action**; harvested copies keep their birth-epoch protection.
+Most encryption bets everything on one algorithm. NIRVQ bets on a **three-input combiner**: three independent 32 B secrets feed HKDF-SHA-384 under `"NIRVQ-COMB-v1"` — slot 1, the ML-KEM-768 shared secret `ss_1`; slot 2, the HQC-192 shared secret `ss_2`; and slot 3, the anchor secret `S_3`, threshold-held by the key service and never placed in the envelope (only its 48 B SHA-384 commitment travels). Each profile seals with its own AND set of those three inputs — CORE `{1}`, VAULT-FEDERAL `{1,3}`, VAULT `{1,2,3}` — so the seal survives as long as **any one** of its inputs survives. A sealed object is an **NVQ4 envelope** with three profiles — CORE (`0x01`), VAULT-FEDERAL (`0x05`), and VAULT (`0x07`) — carrying the combiner output, header-only re-wrap, successor verification, and epoch burn. There is no fourth or fifth slot: the envelope slot map uses only bits 0–2 (bit 3 must be 0), and no five-slot sealer exists. When a family is credibly broken, operator-held ciphertexts **migrate without owner action**; harvested copies keep their birth-epoch protection.
 
 Beyond the seal itself, the system includes threshold key custody, a tamper-evident Passport and transparency log, a signed liveness beacon with a fallback covenant, an immune system that grades and quarantines suspect material, governance with epoch burn, and **ABSOLUTE** — a separate, experimental one-time-pad service for the highest-value archives.
 
@@ -34,17 +34,17 @@ Beyond the seal itself, the system includes threshold key custody, a tamper-evid
 
 | Repository | Visibility | What it is |
 | --- | --- | --- |
-| [nirvq-website](https://github.com/nirvqHQ/nirvq-website) | Public | The official website — 21 pages, live at [nirvqhq.github.io/nirvq-website](https://nirvqhq.github.io/nirvq-website/) |
+| [nirvq-website](https://github.com/nirvqHQ/nirvq-website) | Public | The official website — 25 pages, live at [nirvqhq.github.io/nirvq-website](https://nirvqhq.github.io/nirvq-website/) |
 | `nirvq-system` | Private | The Phase 1 reference implementation — combiner, NVQ4 envelope, key service, Passport, beacon, immune system, governance, ABSOLUTE, and the full proposal |
 
 ## Measured state
 
 The reference implementation is tested, not asserted:
 
-- **977 passed, 1 skipped, 1 xfailed** — full suite, final fix-round Run 1 (3 failures triaged: 1 test updated for intended behaviour, 2 flakes re-run clean; Run 2 in progress), with an end-to-end demo at **15/15** and an independent Node.js KAT verifier at **40/40**
+- **9 failed, 2,265 passed, 1 skipped, 26 xfailed** — full suite, final fix-round Run 9 (2,793.82 s; **NOT green**). All 9 failures are attributed: 6 by-design CI tests (B2/B8/B9 — the CI draft deliberately omits them), 2 SBOM stale pins (the closure legitimately grew 9 → 11 for the ruled B-1 Argon2id keyfile), and 1 known ABS-09 canary-ship flake. 0 product regressions vs Run 8 (30 failed / 2,092 passed), with an end-to-end demo at **15/15** and an independent Node.js KAT verifier at **40/40**
 - **10,495 B** measured per-envelope birth overhead
-- **77 verified findings** from an internal red-team audit (of 117 reported; 0 Critical, 20 High, 39 Medium, 58 Low) — all 20 Highs fixed and verified by reproduction before and after; final suite re-run in progress
-- **Coverage 87.0% line / 78.4% branch** — the M-1 limb (≥90% / ≥80%) is **not** met yet
+- **77 verified findings** from an internal red-team audit (of 117 reported; 0 Critical, 20 High, 39 Medium, 58 Low) — all 20 Highs fixed and verified by reproduction before and after; no red-team High re-appears in Run 9
+- **Coverage 90.77% line (13,015/14,339) / 85.99% branch (4,571/5,316)** — the M-1 limb (≥90% / ≥80%) **PASSES**, the third measured pass in a row (margin over the 90% line floor is now 0.77 points)
 
 ## Honest status
 
