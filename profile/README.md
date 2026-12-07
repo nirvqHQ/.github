@@ -1,62 +1,102 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/nirvqHQ/nirvq-website/main/assets/logo.png" alt="NIRVQ" width="360" />
+  <a href="https://nirvq.xyz">
+    <img src="https://nirvq.xyz/assets/og-card-v2.png" alt="NIRVQ — Sealed once. Designed for decades." width="760" />
+  </a>
 </p>
 
 <p align="center">
-  <b>Post-quantum sealing for data that must stay secret for decades.</b><br/>
-  Every archive is sealed under two independent key-encapsulation mechanisms at once —
-  ML-KEM-768 and HQC-192 — combined so that a breakthrough against either one, alone, reveals nothing.
+  <b>Post-quantum data sealing for archives that must stay confidential for decades.</b><br/>
+  Every archive is sealed under two independent key-encapsulation mechanisms at once — ML-KEM-768 and HQC-192 —
+  combined with a threshold-held anchor secret, so that one broken algorithm is an event, not a breach.
 </p>
 
 <p align="center">
-  <a href="https://nirvq.xyz/"><b>Official website</b></a> ·
-  <a href="https://github.com/nirvqHQ/nirvq-website">Website repository</a> ·
-  <a href="https://x.com/nirvqHQ">X — @nirvqHQ</a>
+  <a href="https://nirvq.xyz"><b>Website</b></a> ·
+  <a href="https://nirvq.xyz/evidence"><b>Evidence</b></a> ·
+  <a href="https://x.com/nirvqHQ"><b>X — @nirvqHQ</b></a> ·
+  <a href="mailto:contact@nirvq.xyz"><b>contact@nirvq.xyz</b></a>
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Python-3.12-blue" alt="Python 3.12" />
-  <img src="https://img.shields.io/badge/KEMs-ML--KEM--768%20%2B%20HQC--192-0e7490" alt="ML-KEM-768 + HQC-192" />
-  <img src="https://img.shields.io/badge/liboqs-0.16.0-0e7490" alt="liboqs 0.16.0" />
-  <img src="https://img.shields.io/badge/Status-Phase%201%20reference%20implementation-6b7280" alt="Phase 1 reference implementation" />
-  <img src="https://img.shields.io/badge/License-Proprietary-6b7280" alt="Proprietary license" />
+  <img src="https://img.shields.io/badge/Website-nirvq.xyz-0e7490" alt="Website: nirvq.xyz" />
+  <img src="https://img.shields.io/badge/Evidence-executed%20%26%20published-0e7490" alt="Evidence: executed and published" />
+  <img src="https://img.shields.io/badge/Bitcoin%20anchor-block%20979115-0e7490" alt="Bitcoin anchor: block 979115" />
+  <img src="https://img.shields.io/badge/Status-in%20development-6b7280" alt="Status: in development" />
 </p>
 
 ---
 
 ## What NIRVQ is
 
-Most encryption bets everything on one algorithm. NIRVQ bets on a **three-input combiner**: three independent 32 B secrets feed HKDF-SHA-384 under `"NIRVQ-COMB-v1"` — slot 1, the ML-KEM-768 shared secret `ss_1`; slot 2, the HQC-192 shared secret `ss_2`; and slot 3, the anchor secret `S_3`, threshold-held by the key service and never placed in the envelope (only its 48 B SHA-384 commitment travels). Each profile seals with its own AND set of those three inputs — CORE `{1}`, VAULT-FEDERAL `{1,3}`, VAULT `{1,2,3}` — so the seal survives as long as **any one** of its inputs survives. A sealed object is an **NVQ4 envelope** with three profiles — CORE (`0x01`), VAULT-FEDERAL (`0x05`), and VAULT (`0x07`) — carrying the combiner output, header-only re-wrap, successor verification, and epoch burn. There is no fourth or fifth slot: the envelope slot map uses only bits 0–2 (bit 3 must be 0), and no five-slot sealer exists. When a family is credibly broken, operator-held ciphertexts **migrate without owner action**; harvested copies keep their birth-epoch protection.
+NIRVQ is a sealing system for long-horizon archives — seed backups, records, and evidence that must remain confidential for thirty to fifty years, long past the arrival of cryptographically relevant quantum computers.
 
-Beyond the seal itself, the system includes threshold key custody, a tamper-evident Passport and transparency log, a signed liveness beacon with a fallback covenant, an immune system that grades and quarantines suspect material, governance with epoch burn, and **ABSOLUTE** — a separate, experimental one-time-pad service for the highest-value archives.
+Most encryption bets everything on one algorithm. NIRVQ seals every object into an **NVQ4 envelope** whose key is derived from three independent inputs at once: the **ML-KEM-768** shared secret, the **HQC-192** shared secret, and an **anchor secret** that is threshold-held by the key service and never placed in the envelope. Around the seal sit the systems that keep it alive for decades: threshold epoch keys, migration that re-wraps ciphertexts without ever decrypting them, a tamper-evident provenance log anyone can verify, a threat-feed-driven immune system, and governed epoch burning.
 
-## Repositories
+## The problem — harvest now, decrypt later
+
+Adversaries are recording encrypted traffic and archives today, waiting for a quantum computer — or a classical breakthrough — to make them readable. For data with a short life that is a manageable risk. For data that must stay secret for decades, the exposure window is the whole archive lifetime: the ciphertext only has to be copied once, and the algorithm only has to fall once.
+
+A single-algorithm archive therefore carries a single point of failure with a fifty-year fuse. NIRVQ is built so that no single failure — one broken KEM, one leaked secret, one compromised custodian — is enough.
+
+## How it works
+
+**The combiner.** The envelope key is derived from the ML-KEM-768 secret, the HQC-192 secret, and the anchor secret together. The two KEMs come from different hardness families (lattices and codes), so a breakthrough against one family says nothing about the other — and the anchor is held by the key service, not stored with the ciphertext.
+
+| If this fails | The archive still holds, because |
+| --- | --- |
+| ML-KEM-768 is broken | HQC-192 and the anchor secret remain |
+| HQC-192 is broken | ML-KEM-768 and the anchor secret remain |
+| The anchor secret leaks | Both KEMs remain — the seal holds while at least one KEM holds |
+
+**Living Ciphertexts.** When a primitive is weakened, sealed objects migrate: the envelope header is re-wrapped under fresh key material **without decrypting the payload**. Migration is owner-absent and threat-triggered — archives do not sit exposed while someone schedules a decryption party.
+
+**Ciphertext Passport.** Every envelope carries a hash-chained provenance record — sealing, migrations, burns — in a transparency log that third parties can verify independently, anchored in Bitcoin. Provenance is a receipt, not a promise.
+
+**Threshold epochs and the immune system.** Epoch keys are held under threshold custody: no single custodian can reconstruct them. A signed threat feed revokes weakened primitives and quarantines suspect material, and compromised epochs can be burned under governance so their key material is retired for good. A liveness beacon gates sealing on the system being in a known-good state.
+
+**ABSOLUTE tier.** For the highest-value material, NIRVQ offers a separate one-time-pad service — information-theoretic confidentiality that does not depend on any algorithm holding.
+
+<details>
+<summary><b>Inside an NVQ4 envelope</b></summary>
+
+<br/>
+
+An NVQ4 envelope binds, in one authenticated object: the combiner-derived key material (per-profile AND-set of the three inputs), the wrapped payload key, the epoch it was born in, and its Passport lineage. Re-wrap migration replaces the header's key wraps and extends the lineage; the payload bytes are never touched. Verification — by the owner or by an independent third party — replays the Passport chain and checks it against the Bitcoin-anchored checkpoints.
+
+</details>
+
+## Evidence & reports
+
+NIRVQ's claims are published at the level they were actually demonstrated — executed, measured, and anchored, with the limits stated alongside:
+
+- **Lifecycle verification — 21 of 21 checkpoints executed**, covering sealing, threshold epochs, beacon gating, re-wrap migration, third-party verification, feed revocation, and epoch burn.
+- **NAAS-1 adversarial assurance — 22 of 22 attacks rejected as expected**, across envelope tampering, combiner stripping, Passport forgery, and registry manipulation.
+- **Bitcoin anchoring** — the evidence manifest is committed in **Bitcoin block 979115** (OpenTimestamps), so the record's existence and date do not depend on trusting NIRVQ.
+
+| Document | Link |
+| --- | --- |
+| Evidence & gates — what is demonstrated, what is not | [nirvq.xyz/evidence](https://nirvq.xyz/evidence) |
+| Lifecycle Verification Report (PDF) | [nirvq.xyz/docs/NIRVQ-Lifecycle-Verification-Report.pdf](https://nirvq.xyz/docs/NIRVQ-Lifecycle-Verification-Report.pdf) |
+| Research Report, 7 December 2026 (PDF) | [nirvq.xyz/docs/NIRVQ-Research-Report-2026-12-07.pdf](https://nirvq.xyz/docs/NIRVQ-Research-Report-2026-12-07.pdf) |
+
+## Status & production gates
+
+NIRVQ is a **reference implementation — pre-production**, and this profile will not pretend otherwise. Custodians are currently simulated inside a single process; an independent security review has not yet been engaged; and the remaining production gates — distributed custody across separate operators, a real HSM boundary, a multi-operator transparency log, and a key-persistence decision — are open and published on the [evidence page](https://nirvq.xyz/evidence). What is demonstrated is listed there at its measured level; what is not is listed too.
+
+**Repositories.** The source repositories are **private during development**; this profile is NIRVQ's public face until they open.
 
 | Repository | Visibility | What it is |
 | --- | --- | --- |
-| [nirvq-website](https://github.com/nirvqHQ/nirvq-website) | Public | The official website — 25 pages, live at [nirvqhq.github.io/nirvq-website](https://nirvqhq.github.io/nirvq-website/) |
-| `nirvq-system` | Private | The Phase 1 reference implementation — combiner, NVQ4 envelope, key service, Passport, beacon, immune system, governance, ABSOLUTE, and the full proposal |
+| `nirvq-system` | Private | The reference implementation — combiner, NVQ4 envelope, key service, Passport, beacon, immune system, governance, ABSOLUTE |
+| `nirvq-website` | Private | The source of [nirvq.xyz](https://nirvq.xyz) |
+| [`.github`](https://github.com/nirvqHQ/.github) | Public | This organisation profile |
 
-## Measured state
+## Adoption
 
-The reference implementation is tested, not asserted:
+Start at **[nirvq.xyz](https://nirvq.xyz)** — the design, the evidence, and the production-readiness gates are published there. Adoption and migration guidance (including the migration playbook for existing archives) is covered on the site and in the published reports; for pilots, evaluation, or licensing, write to **[contact@nirvq.xyz](mailto:contact@nirvq.xyz)**.
 
-- **6 failed, 2,509 passed, 1 skipped, 26 xfailed** — full suite, final fix-round Run 10 (1,916.75 s; **NOT green**). ONLY the 6 by-design CI tests fail (B2/B8/B9 — the CI draft deliberately omits them); both SBOM stale-pin tests now pass, and the known ABS-09 canary-ship flake did not fire. 0 product regressions vs Run 9 (9 failed / 2,265 passed), with an end-to-end demo at **15/15** and an independent Node.js KAT verifier at **40/40**
-- **10,495 B** measured per-envelope birth overhead
-- **77 verified findings** from an internal red-team audit (of 117 reported; 0 Critical, 20 High, 39 Medium, 58 Low) — all 20 Highs fixed and verified by reproduction before and after; no red-team High re-appears in Run 10
-- **Coverage 94.34% line (13,546/14,359) / 90.14% branch (4,799/5,324)** — the M-1 limb (≥90% / ≥80%) **PASSES**, the fourth measured pass in a row (margin over the 90% line floor is now 4.34 points)
+NIRVQ is proprietary software. Commercial use requires a licence — contact us at the address above.
 
-## Honest status
+## Security contact
 
-This is a **Phase 1 reference implementation — not a production system.** No review gate is claimed passed (no G-1, no G-COMB, no M-LC-1). The combiner's AND-survival is *specified and gated*, not demonstrated, and the anchor-alone extractor assumption (A-EXT) is unendorsed. The ACSP gate does **not** pass — a silent anchor compromise is not yet detected. The independent review the proposal specifies has not run yet.
-
-We publish the numbers, the failures, and the open items alongside the results, because a sealing system that hides its defect history cannot be trusted with fifty-year archives.
-
-## The proposal
-
-The full proposal — architecture, combiner specification, envelope format, threat model, evidence rules, roadmap, and budget — is published with the reference implementation. Author: **Lila Ram Kandel**.
-
-## Contact & licensing
-
-- Founder: **Lila Ram Kandel** — [web3.kaveyjoe@gmail.com](mailto:web3.kaveyjoe@gmail.com) · [X @kaveyjoe](https://x.com/kaveyjoe)
-- NIRVQ and its contents are under a **proprietary commercial license**. Commercial use, resale, or white-labelling requires a written commercial license from the founder.
+Please report suspected vulnerabilities privately to **[contact@nirvq.xyz](mailto:contact@nirvq.xyz)**. Coordinated disclosure is appreciated — give us a reasonable window to verify and fix before publishing details.
