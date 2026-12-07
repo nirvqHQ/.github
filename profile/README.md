@@ -81,7 +81,7 @@ NIRVQ's claims are published at the level they were actually demonstrated — ex
 
 ## Status & production gates
 
-NIRVQ is a **reference implementation — pre-production**, and this profile will not pretend otherwise. Custodians are currently simulated inside a single process; an independent security review has not yet been engaged; and the remaining production gates — distributed custody across separate operators, a real HSM boundary, a multi-operator transparency log, and a key-persistence decision — are open and published on the [evidence page](https://nirvq.xyz/evidence). What is demonstrated is listed there at its measured level; what is not is listed too.
+NIRVQ is a **reference implementation — pre-production**, and this profile will not pretend otherwise. Custodians now run as separate processes on a single machine (not yet across separate machines or operators); key persistence is implemented as an opt-in and is off by default; an independent security review has not yet been engaged (a review package — scope, hashed code manifest, RFP draft, firm shortlist — is prepared but not sent); and the remaining production gates — distributed custody across separate operators, a real HSM boundary, and a multi-operator transparency log — are open and published on the [evidence page](https://nirvq.xyz/evidence). What is demonstrated is listed there at its measured level; what is not is listed too.
 
 **Repositories.** The source repositories are **private during development**; this profile is NIRVQ's public face until they open.
 
