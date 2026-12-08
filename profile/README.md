@@ -72,12 +72,17 @@ NIRVQ's claims are published at the level they were actually demonstrated — ex
 - **Lifecycle verification — 21 of 21 checkpoints executed**, covering sealing, threshold epochs, beacon gating, re-wrap migration, third-party verification, feed revocation, and epoch burn.
 - **NAAS-1 adversarial assurance — 22 of 22 attacks rejected as expected**, across envelope tampering, combiner stripping, Passport forgery, and registry manipulation.
 - **Bitcoin anchoring** — the evidence manifest is committed in **Bitcoin block 979115** (OpenTimestamps), so the record's existence and date do not depend on trusting NIRVQ.
+- **Five ecosystem papers (8 December 2026)** — Bitcoin, Ethereum, Banking, Solana and AI papers are published in the public [NIRVQ Research](https://github.com/nirvqHQ/nirvq-research) repository and on [nirvq.xyz](https://nirvq.xyz/evidence), each with its full hash-verifiable evidence bundle and its own folder README. Their anchors: the Bitcoin paper's anchor is **confirmed in Bitcoin block 979218**; the Ethereum anchor root was **executed on the Sepolia test network** and the Solana anchor **executed on Solana devnet** (mainnet anchoring not performed for either); the Banking and AI timestamps are **calendar-attested, with Bitcoin confirmation pending**.
 
 | Document | Link |
 | --- | --- |
 | Evidence & gates — what is demonstrated, what is not | [nirvq.xyz/evidence](https://nirvq.xyz/evidence) |
-| Lifecycle Verification Report (PDF) | [nirvq.xyz/docs/NIRVQ-Lifecycle-Verification-Report.pdf](https://nirvq.xyz/docs/NIRVQ-Lifecycle-Verification-Report.pdf) |
-| Research Report, 7 December 2026 (PDF) | [nirvq.xyz/docs/NIRVQ-Research-Report-2026-12-07.pdf](https://nirvq.xyz/docs/NIRVQ-Research-Report-2026-12-07.pdf) |
+| NIRVQ Research — the five papers and their evidence bundles | [github.com/nirvqHQ/nirvq-research](https://github.com/nirvqHQ/nirvq-research) |
+| Bitcoin paper — Sealing Bitcoin's Long-Lived Secrets (PDF, 70 pages) | [nirvq.xyz/docs/NIRVQ-BITCOIN-PAPER.pdf](https://nirvq.xyz/docs/NIRVQ-BITCOIN-PAPER.pdf) |
+| Ethereum paper — Sealing Ethereum's Long-Lived Secrets (PDF, 49 pages) | [nirvq.xyz/docs/NIRVQ-ETHEREUM-PAPER.pdf](https://nirvq.xyz/docs/NIRVQ-ETHEREUM-PAPER.pdf) |
+| Banking paper — Sealing the Bank Archive (PDF, 40 pages) | [nirvq.xyz/docs/NIRVQ-BANKING-PAPER.pdf](https://nirvq.xyz/docs/NIRVQ-BANKING-PAPER.pdf) |
+| Solana paper — Sealing Solana's Long-Lived Secrets (PDF, 56 pages) | [nirvq.xyz/docs/NIRVQ-SOLANA-PAPER.pdf](https://nirvq.xyz/docs/NIRVQ-SOLANA-PAPER.pdf) |
+| AI paper — Sealing the Record of AI (PDF, 43 pages) | [nirvq.xyz/docs/NIRVQ-AI-PAPER.pdf](https://nirvq.xyz/docs/NIRVQ-AI-PAPER.pdf) |
 
 ## Status & production gates
 
@@ -90,6 +95,7 @@ NIRVQ is a **reference implementation — pre-production**, and this profile wil
 | `nirvq-system` | Private | The reference implementation — combiner, NVQ4 envelope, key service, Passport, beacon, immune system, governance, ABSOLUTE |
 | `nirvq-website` | Private | The source of [nirvq.xyz](https://nirvq.xyz) |
 | [`.github`](https://github.com/nirvqHQ/.github) | Public | This organisation profile |
+| [`nirvq-research`](https://github.com/nirvqHQ/nirvq-research) | Public | The five ecosystem papers (Bitcoin, Ethereum, Banking, Solana, AI) and their hash-verifiable evidence bundles |
 
 ## Adoption
 
