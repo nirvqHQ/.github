@@ -59,13 +59,23 @@ NIRVQ's claims are published at the level they were actually demonstrated — ex
 | **Bitcoin** — Sealing Bitcoin's Long-Lived Secrets | 70 | **Confirmed** in Bitcoin block [979218](https://mempool.space/block/979218) | [PDF](https://nirvq.xyz/docs/NIRVQ-BITCOIN-PAPER.pdf) · [Evidence](https://github.com/nirvqHQ/nirvq-research/tree/main/bitcoin) · [DOI](https://doi.org/10.5281/zenodo.24963103) |
 | **Ethereum** — Sealing Ethereum's Long-Lived Secrets | 49 | **Executed** on Sepolia testnet, block [12292921](https://sepolia.etherscan.io/tx/0x53ebd0cf740756147cc488ea25c3b935d78467e78e9ff645b5b5caa792fd5d99) | [PDF](https://nirvq.xyz/docs/NIRVQ-ETHEREUM-PAPER.pdf) · [Evidence](https://github.com/nirvqHQ/nirvq-research/tree/main/ethereum) · [DOI](https://doi.org/10.5281/zenodo.24963115) |
 | **Solana** — Sealing Solana's Long-Lived Secrets | 56 | **Executed** on Solana devnet, slot [530683591](https://explorer.solana.com/tx/4kwhHob5AshLfA54dvR7SkFqxh26FLaNrYhbxN5StGYshnbtAfhrq8m8aivRCGFrTr7YCSpMFc1qzhB4eNZ8Dps7?cluster=devnet) | [PDF](https://nirvq.xyz/docs/NIRVQ-SOLANA-PAPER.pdf) · [Evidence](https://github.com/nirvqHQ/nirvq-research/tree/main/solana) · [DOI](https://doi.org/10.5281/zenodo.24963128) |
-| **Banking** — Sealing the Bank Archive | 40 | Calendar-attested; Bitcoin confirmation pending | [PDF](https://nirvq.xyz/docs/NIRVQ-BANKING-PAPER.pdf) · [Evidence](https://github.com/nirvqHQ/nirvq-research/tree/main/banking) · [DOI](https://doi.org/10.5281/zenodo.24963149) |
-| **AI** — Sealing the Record of AI | 43 | Calendar-attested; Bitcoin confirmation pending | [PDF](https://nirvq.xyz/docs/NIRVQ-AI-PAPER.pdf) · [Evidence](https://github.com/nirvqHQ/nirvq-research/tree/main/ai) · [DOI](https://doi.org/10.5281/zenodo.24963176) |
+| **Banking** — Sealing the Bank Archive | 40 | **Confirmed** in Bitcoin block [979233](https://mempool.space/block/979233) | [PDF](https://nirvq.xyz/docs/NIRVQ-BANKING-PAPER.pdf) · [Evidence](https://github.com/nirvqHQ/nirvq-research/tree/main/banking) · [DOI](https://doi.org/10.5281/zenodo.24963149) |
+| **AI** — Sealing the Record of AI | 43 | **Confirmed** in Bitcoin block [979233](https://mempool.space/block/979233) | [PDF](https://nirvq.xyz/docs/NIRVQ-AI-PAPER.pdf) · [Evidence](https://github.com/nirvqHQ/nirvq-research/tree/main/ai) · [DOI](https://doi.org/10.5281/zenodo.24963176) |
 
-- **Anchors, at exact strength.** The Bitcoin paper's own anchor is confirmed in [Bitcoin block 979218](https://mempool.space/block/979218) (anchoring [transaction](https://mempool.space/tx/696dac97d935d7df4a44028d11b78747eab7b31b010863724beec785acb3fccb)); an earlier evidence manifest is anchored in block [979115](https://mempool.space/block/979115) via OpenTimestamps. The Ethereum and Solana anchors are executed on public **test networks** (Sepolia, devnet) — mainnet anchoring was not performed for either. The Banking and AI timestamps are calendar-attested with Bitcoin confirmation still pending. No anchor is claimed at more than this.
+- **Anchors, at exact strength.** The Bitcoin paper's own anchor is confirmed in [Bitcoin block 979218](https://mempool.space/block/979218) (anchoring [transaction](https://mempool.space/tx/696dac97d935d7df4a44028d11b78747eab7b31b010863724beec785acb3fccb)); an earlier evidence manifest is anchored in block [979115](https://mempool.space/block/979115) via OpenTimestamps. The Ethereum and Solana anchors are executed on public **test networks** (Sepolia, devnet) — mainnet anchoring was not performed for either. The Banking and AI evidence manifests are confirmed in Bitcoin block [979233](https://mempool.space/block/979233). No anchor is claimed at more than this.
 - **Executed assurance.** The full lifecycle demonstration passes **21 of 21 checkpoints** (sealing, threshold epochs, beacon gating, re-wrap migration, third-party verification, feed revocation, epoch burn), and the NAAS-1 adversarial suite sees **22 of 22 attacks rejected as expected**.
 - **Test suite.** **2,584 passed / 0 failed / 0 errors** (164 skipped). One known defect is disclosed, not hidden: a seal/burn race test hangs and is deselected until its service-level deadlock is fixed.
 - **Verify it yourself.** Every evidence bundle ships with a SHA-256 manifest and verifies clean — [start here](https://github.com/nirvqHQ/nirvq-research#verify-it-yourself).
+
+---
+
+## Team
+
+| Name | Role |
+| --- | --- |
+| **Kavey** | Founder |
+| **Anurag Adhikari** | Co-founder |
+| **Sijan Kandel** | Co-founder |
 
 ---
 
